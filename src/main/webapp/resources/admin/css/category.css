@@ -1,0 +1,204 @@
+.table th,
+.table td {
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(63, 99, 216, 0.08);
+}
+
+.admin-category-page .admin-page-toolbar-category,
+.admin-category-page .admin-list-card-category {
+    max-width: 940px !important;
+    width: min(100%, 940px) !important;
+}
+
+.admin-category-page .admin-page-heading {
+    min-width: 0;
+}
+
+.admin-category-page .admin-page-heading p {
+    color: #6b7280 !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.admin-list-card-category .card-header {
+    gap: 1rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.admin-list-card-category .card-header h6 {
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.admin-list-card-category .admin-search-form {
+    max-width: 25rem;
+}
+
+.admin-list-card-category .admin-search-form .input-group {
+    flex-wrap: nowrap;
+}
+
+.admin-list-card-category .admin-search-form .form-control {
+    height: 2.75rem;
+    min-width: 0;
+}
+
+.admin-list-card-category .admin-search-form .btn {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.45rem;
+    height: 2.75rem;
+    justify-content: center;
+    min-width: 7.25rem;
+    white-space: nowrap;
+}
+
+.admin-list-card-category .table-responsive {
+    margin-top: 1rem;
+    overflow-x: auto;
+    width: 100%;
+}
+
+.admin-list-card-category .category-table {
+    margin-bottom: 0;
+    min-width: 760px;
+    table-layout: fixed;
+    width: 100% !important;
+}
+
+.admin-list-card-category .category-table th,
+.admin-list-card-category .category-table td {
+    line-height: 1.25;
+    overflow-wrap: normal;
+    padding: 0.65rem 0.75rem;
+    vertical-align: middle;
+    word-break: normal;
+}
+
+.admin-list-card-category .category-table tbody th,
+.admin-list-card-category .category-table tbody td {
+    height: 68px;
+}
+
+.admin-list-card-category .category-table thead th {
+    font-size: 0.82rem;
+    letter-spacing: 0;
+    padding-bottom: 0.85rem;
+    padding-top: 0.85rem;
+    white-space: nowrap;
+}
+
+.admin-list-card-category .category-col-id {
+    width: 8%;
+}
+
+.admin-list-card-category .category-col-name {
+    width: 32%;
+}
+
+.admin-list-card-category .category-col-type {
+    width: 23%;
+}
+
+.admin-list-card-category .category-col-status {
+    width: 17%;
+}
+
+.admin-list-card-category .category-col-actions {
+    width: 20%;
+}
+
+.admin-list-card-category .category-table th:nth-child(1),
+.admin-list-card-category .category-table td:nth-child(1) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.admin-list-card-category .category-table th:nth-child(2),
+.admin-list-card-category .category-table td:nth-child(2) {
+    white-space: nowrap;
+}
+
+.admin-list-card-category .category-table th:nth-child(3),
+.admin-list-card-category .category-table td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.admin-list-card-category .category-table th:nth-child(4),
+.admin-list-card-category .category-table td:nth-child(4),
+.admin-list-card-category .category-table th:nth-child(5),
+.admin-list-card-category .category-table td:nth-child(5) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.admin-list-card-category .category-name-cell {
+    color: #334155;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-list-card-category .category-status-cell {
+    text-align: center;
+}
+
+.admin-list-card-category .category-status-badge {
+    border-radius: 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.34rem 0.62rem;
+}
+
+.admin-list-card-category td.admin-table-actions {
+    text-align: center;
+    white-space: normal;
+}
+
+.admin-list-card-category td.admin-table-actions .btn {
+    align-items: center;
+    border-radius: 0.9rem;
+    display: flex;
+    font-size: 0.82rem;
+    gap: 0.45rem;
+    justify-content: center;
+    margin: 0.22rem auto;
+    max-width: none;
+    min-height: 2.75rem;
+    min-width: 0;
+    padding: 0.42rem 0.68rem;
+    width: 8.6rem;
+    white-space: nowrap;
+}
+
+.admin-list-card-category td.admin-table-actions .btn i {
+    font-size: 0.82rem;
+}
+
+.btncreate {
+    min-width: 10.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .admin-list-card-category .card-header {
+        align-items: stretch !important;
+    }
+
+    .admin-list-card-category .admin-search-form {
+        max-width: none;
+    }
+
+    .admin-list-card-category .admin-search-form .btn {
+        min-width: 3rem;
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+
+    .admin-list-card-category .admin-search-form .btn span {
+        display: none;
+    }
+}
