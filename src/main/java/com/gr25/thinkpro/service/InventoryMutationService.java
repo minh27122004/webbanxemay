@@ -5,6 +5,7 @@ import com.gr25.thinkpro.domain.entity.BillDetail;
 import com.gr25.thinkpro.domain.entity.Customer;
 import com.gr25.thinkpro.domain.entity.Product;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,7 +27,7 @@ public class InventoryMutationService {
 
         StockSnapshot stock = findPrimaryStock(product.getProductId()).stream()
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Missing inventory stock for " + product.getName()));
+                .orElseGet(() -> createLegacyStockRow(product));
         reserveStock(stock, product, quantity, bill);
     }
 
@@ -38,13 +39,17 @@ public class InventoryMutationService {
             return product.getQuantity();
         }
         Long availableQty = jdbcTemplate.queryForObject("""
-                        SELECT COALESCE(SUM(available_qty), 0)
+                        SELECT CASE
+                                   WHEN COUNT(*) = 0 THEN ?
+                                   ELSE COALESCE(SUM(available_qty), 0)
+                               END
                         FROM inventory_stock
                         WHERE product_id = ?
                         """,
                 Long.class,
+                product.getQuantity(),
                 product.getProductId());
-        return availableQty == null ? 0L : availableQty;
+        return availableQty == null ? product.getQuantity() : availableQty;
     }
 
     @Transactional
@@ -160,6 +165,42 @@ public class InventoryMutationService {
                         rs.getBoolean("is_allow_backorder")
                 ),
                 productId);
+    }
+
+    private StockSnapshot createLegacyStockRow(Product product) {
+        if (product.getQuantity() <= 0) {
+            throw new IllegalArgumentException("Missing inventory stock for " + product.getName());
+        }
+
+        Long warehouseId = jdbcTemplate.query("""
+                        SELECT warehouse_id
+                        FROM warehouses
+                        WHERE is_active = 1
+                        ORDER BY warehouse_id ASC
+                        LIMIT 1
+                        """,
+                rs -> rs.next() ? rs.getLong("warehouse_id") : null);
+        if (warehouseId == null) {
+            throw new IllegalArgumentException("Missing active warehouse for " + product.getName());
+        }
+
+        try {
+            jdbcTemplate.update("""
+                            INSERT INTO inventory_stock
+                                (created_date, last_modified_date, warehouse_id, product_id, on_hand_qty, reserved_qty,
+                                 low_stock_threshold, reorder_point, is_allow_backorder)
+                            VALUES (NOW(6), NOW(6), ?, ?, ?, 0, 5, 10, 0)
+                            """,
+                    warehouseId,
+                    product.getProductId(),
+                    product.getQuantity());
+        } catch (DuplicateKeyException ignored) {
+            // Another request created the stock row first. Read it again below.
+        }
+
+        return findPrimaryStock(product.getProductId()).stream()
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Missing inventory stock for " + product.getName()));
     }
 
     private AdminStockSnapshot findStockByIdForUpdate(long inventoryStockId) {

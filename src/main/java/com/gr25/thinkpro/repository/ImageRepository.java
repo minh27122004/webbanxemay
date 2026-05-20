@@ -11,6 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 public interface ImageRepository extends JpaRepository<Image, Long> {
     @Transactional
     @Modifying
-    @Query(value = "DELETE FROM images i where i.product_id = ?1",nativeQuery = true)
+    @Query(value = "DELETE FROM images WHERE product_id = ?1", nativeQuery = true)
     void deleteByProductId(Long productId);
 }

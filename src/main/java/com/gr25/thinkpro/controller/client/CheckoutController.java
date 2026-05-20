@@ -113,6 +113,11 @@ public class CheckoutController {
         return "redirect:/thanks";
     }
 
+    @GetMapping("/place-order")
+    public String redirectPlaceOrderGet() {
+        return "redirect:/checkout";
+    }
+
     @GetMapping("/momo/return")
     public String handleMomoReturn(@RequestParam Map<String, String> params,
                                    RedirectAttributes redirectAttributes) {
